@@ -23,6 +23,7 @@ A network {{c1::node}} is any device that sends, receives, or forwards data on t
 ## 03 OSI Model
 OSI Layer 1 is the {{c1::Physical}} layer, Layer 2 is the {{c2::Data Link}} layer, and Layer 3 is the {{c3::Network}} layer. || Mnemonic (1→7): Please Do Not Throw Sausage Pizza Away
 OSI Layer 4 is the {{c1::Transport}} layer, Layer 5 is the {{c2::Session}} layer, Layer 6 is the {{c3::Presentation}} layer, and Layer 7 is the {{c4::Application}} layer. || Mnemonic (7→1): All People Seem To Need Data Processing
+OSI mnemonic (Layer 1→7) "Please Do Not Throw Sausage Pizza Away": Please = {{c1::Physical}}, Do = {{c2::Data Link}}, Not = {{c3::Network}}, Throw = {{c4::Transport}}, Sausage = {{c5::Session}}, Pizza = {{c6::Presentation}}, Away = {{c7::Application}}. || Starts at Layer 1 (bottom). Top-down (7→1): All People Seem To Need Data Processing
 The PDU at Layer 2 is a {{c1::frame}}, at Layer 3 a {{c2::packet}}, and at Layer 4 a {{c3::segment}} (TCP) or {{c4::datagram}} (UDP). || Layer 1 = bits
 A switch makes forwarding decisions at OSI Layer {{c1::2}} using {{c2::MAC addresses}}. || Multilayer (L3) switches can also route.
 A router makes forwarding decisions at OSI Layer {{c1::3}} using {{c2::IP addresses}}.
