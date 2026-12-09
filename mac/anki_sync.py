@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Pull new Network+ cards from GitHub into Anki (add-only).
 
+Runs at most once a day (checked hourly so it catches a day when Anki is open).
+Use --force to run again today.
 Needs: Anki open with the AnkiConnect add-on (code 2055492159).
 Never deletes or edits anything. A card is added only once: if you later edit or
 delete it in Anki, it is remembered in ~/.netplus_anki_state.json and not re-added.
 Standard library only.
 """
-import hashlib, json, os, re, sys, urllib.request
+import datetime, hashlib, json, os, re, sys, urllib.request
 
 REPO = os.environ.get("NETPLUS_REPO", "NikhilMath/netplus-anki")
 URL = f"https://raw.githubusercontent.com/{REPO}/main/cards.txt"
 ROOT, MODEL = "Network+ N10-009", "Network+ Cloze"
 STATE = os.path.expanduser("~/.netplus_anki_state.json")
+LAST = os.path.expanduser("~/.netplus_anki_last_run")  # date of last successful sync
 
 
 def anki(action, **params):
@@ -39,6 +42,9 @@ def parse(text):
 
 
 def main():
+    today = datetime.date.today().isoformat()
+    if "--force" not in sys.argv and os.path.exists(LAST) and open(LAST).read().strip() == today:
+        return                         # already synced today
     try:
         anki("version")
     except Exception:
@@ -72,7 +78,8 @@ def main():
     if added:
         try: anki("sync")              # push to AnkiWeb so your phone gets them
         except Exception: pass
-    print(f"Added {added} new card(s).")
+    open(LAST, "w").write(today)
+    print(f"{today}: added {added} new card(s).")
 
 
 if __name__ == "__main__":
