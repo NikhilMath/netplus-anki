@@ -1,0 +1,411 @@
+# Network+ N10-009 master card list (Cloze) — sections follow the course order
+# Format:
+#   ## <NN Section name>       -> a subdeck (NN keeps them in course order)
+#   cloze text || extra note   -> one note per line ("|| extra" is optional)
+# Same text = same card, so re-importing never duplicates. Add new cards under the right section.
+
+## 02 Network Fundamentals
+In a {{c1::star (hub-and-spoke)}} topology, all nodes connect to a central device.
+In a full {{c1::mesh}} topology, every node connects to every other node, giving the most {{c2::redundancy}}. || Links needed = n(n−1)/2
+The traditional three-tier hierarchy is {{c1::core}}, {{c2::distribution}}, and {{c3::access}}.
+A {{c1::collapsed core}} design merges the core and distribution layers into one layer for smaller networks.
+A {{c1::hybrid}} topology combines two or more topology types.
+A {{c1::point-to-point}} topology is a direct link between exactly two nodes.
+A {{c1::LAN}} covers a building or campus; a {{c2::WAN}} connects sites over large distances; a {{c3::MAN}} covers a city.
+A {{c1::PAN}} is a personal network like Bluetooth; a {{c2::CAN}} links several buildings on a campus.
+A {{c1::SAN}} (Storage Area Network) gives servers block-level access to shared storage.
+A {{c1::WLAN}} is a wireless LAN using Wi-Fi.
+In a {{c1::client-server}} model, dedicated servers provide resources; in a {{c2::peer-to-peer}} model, every device can both share and use resources.
+A {{c1::bus}} topology connects all devices to one shared cable; a break anywhere takes down the whole segment.
+A {{c1::ring}} topology passes data around a loop from device to device.
+A network {{c1::node}} is any device that sends, receives, or forwards data on the network.
+
+## 03 OSI Model
+OSI Layer 1 is the {{c1::Physical}} layer, Layer 2 is the {{c2::Data Link}} layer, and Layer 3 is the {{c3::Network}} layer. || Mnemonic (1→7): Please Do Not Throw Sausage Pizza Away
+OSI Layer 4 is the {{c1::Transport}} layer, Layer 5 is the {{c2::Session}} layer, Layer 6 is the {{c3::Presentation}} layer, and Layer 7 is the {{c4::Application}} layer. || Mnemonic (7→1): All People Seem To Need Data Processing
+The PDU at Layer 2 is a {{c1::frame}}, at Layer 3 a {{c2::packet}}, and at Layer 4 a {{c3::segment}} (TCP) or {{c4::datagram}} (UDP). || Layer 1 = bits
+A switch makes forwarding decisions at OSI Layer {{c1::2}} using {{c2::MAC addresses}}. || Multilayer (L3) switches can also route.
+A router makes forwarding decisions at OSI Layer {{c1::3}} using {{c2::IP addresses}}.
+Hubs, repeaters, cables, and media converters operate at OSI Layer {{c1::1}}.
+A MAC address is {{c1::48}} bits long; the first 24 bits are the {{c2::OUI (Organizationally Unique Identifier)}} that identifies the vendor.
+Encryption, compression, and data formatting (e.g., ASCII, JPEG) happen at the OSI {{c1::Presentation}} layer (Layer 6).
+Setting up, managing, and tearing down sessions between applications happens at the OSI {{c1::Session}} layer (Layer 5).
+TCP/UDP port numbers and flow control/reliability live at the OSI {{c1::Transport}} layer (Layer 4).
+Logical addressing and routing live at OSI Layer {{c1::3 (Network)}}; physical (MAC) addressing lives at OSI Layer {{c2::2 (Data Link)}}.
+Moving down the OSI stack and adding headers is called {{c1::encapsulation}}; stripping headers on the way back up is {{c2::de-encapsulation}}.
+
+## 04 Ports and Protocols
+{{c1::FTP}} uses TCP ports {{c2::20 (data) and 21 (control)}}.
+{{c1::SSH}} uses TCP port {{c2::22}}. || SFTP rides on SSH, so it also uses port 22.
+{{c1::SFTP}} (secure file transfer over SSH) uses TCP port {{c2::22}}.
+{{c1::Telnet}} uses TCP port {{c2::23}} and sends everything in {{c3::cleartext}}. || Replace it with SSH.
+{{c1::SMTP}} (sending email) uses TCP port {{c2::25}}.
+{{c1::DNS}} uses port {{c2::53}} over UDP for queries and TCP for {{c3::zone transfers / large responses}}.
+{{c1::DHCP}} uses UDP ports {{c2::67 (server) and 68 (client)}}.
+{{c1::TFTP}} uses UDP port {{c2::69}} and has {{c3::no authentication}}. || Common for pushing configs/firmware to network gear.
+{{c1::HTTP}} uses TCP port {{c2::80}}; {{c3::HTTPS}} uses TCP port {{c4::443}}.
+{{c1::NTP}} (time sync) uses UDP port {{c2::123}}.
+{{c1::SNMP}} uses UDP port {{c2::161}} for queries and port {{c3::162}} for traps.
+{{c1::LDAP}} uses port {{c2::389}}; {{c3::LDAPS}} (LDAP over TLS) uses port {{c4::636}}.
+{{c1::SMB}} (Windows file sharing) uses TCP port {{c2::445}}.
+{{c1::Syslog}} uses UDP port {{c2::514}}.
+{{c1::SMTPS}} (SMTP with TLS submission) uses TCP port {{c2::587}}.
+{{c1::Microsoft SQL Server}} uses TCP port {{c2::1433}}.
+{{c1::RDP}} (Remote Desktop) uses TCP port {{c2::3389}}.
+{{c1::SIP}} (VoIP call signaling) uses ports {{c2::5060 (unencrypted) and 5061 (TLS)}}.
+Well-known ports are {{c1::0–1023}}, registered ports are {{c2::1024–49151}}, and dynamic/ephemeral ports are {{c3::49152–65535}}.
+{{c1::TCP}} is connection-oriented and reliable; {{c2::UDP}} is connectionless and best-effort.
+The TCP three-way handshake is {{c1::SYN → SYN-ACK → ACK}}.
+A TCP connection is gracefully closed with {{c1::FIN}} flags, or abruptly with a {{c2::RST}} flag.
+{{c1::ICMP}} is used by ping and traceroute to report errors and test reachability; it has {{c2::no port numbers}}.
+{{c1::GRE}} is a tunneling protocol that wraps many protocol types inside IP but provides {{c2::no encryption}} by itself. || Often paired with IPsec.
+In IPsec, {{c1::AH (Authentication Header)}} provides integrity/authentication only, while {{c2::ESP (Encapsulating Security Payload)}} also provides encryption.
+IPsec uses {{c1::IKE}} to negotiate keys/security associations, on UDP port {{c2::500}}.
+{{c1::Unicast}} is one-to-one, {{c2::multicast}} is one-to-many (subscribed group), and {{c3::broadcast}} is one-to-all on the segment.
+{{c1::Anycast}} sends traffic to the {{c2::nearest}} of several hosts that share the same address. || Used by DNS root servers and CDNs.
+IPv6 has {{c1::no broadcast}}; it uses {{c2::multicast}} instead.
+Broadcasts are stopped at {{c1::routers}}, so each router interface (or VLAN) is its own {{c2::broadcast domain}}.
+Each switch port is its own {{c1::collision domain}}.
+
+## 05 Media and Connectors
+{{c1::Single-mode}} fiber has a tiny core, uses lasers, and covers {{c2::long distances (km)}}; {{c3::multimode}} fiber has a larger core, uses LEDs/VCSELs, and covers {{c4::shorter distances}}.
+Multimode fiber jackets are usually {{c1::orange or aqua}}; single-mode fiber jackets are usually {{c2::yellow}}.
+{{c1::DAC (Direct Attach Copper)}} is a twinax cable with transceivers built onto both ends, for short runs inside racks.
+{{c1::Coaxial}} cable has a central conductor and shielding, and is used for cable internet and TV.
+{{c1::SFP}} transceivers support up to {{c2::1 Gbps}}; {{c3::SFP+}} supports {{c4::10 Gbps}}.
+{{c1::QSFP}} supports {{c2::4 Gbps (4×1)}} and {{c3::QSFP+}} supports {{c4::40 Gbps (4×10)}}. || Q = Quad
+A {{c1::transceiver}} converts electrical signals to optical (or other media) and plugs into a switch/router port.
+Ethernet is defined by IEEE {{c1::802.3}}; Wi-Fi is defined by IEEE {{c2::802.11}}.
+{{c1::RJ45}} is the 8-pin connector for Ethernet; {{c2::RJ11}} is the smaller 6-position connector for telephone lines.
+{{c1::LC}} fiber connectors are small with a push-latch (“Little Connector”); {{c2::SC}} connectors are square push-pull (“Square/Stick & Click”).
+{{c1::ST}} fiber connectors use a bayonet twist-lock (“Stick and Twist”).
+{{c1::MPO}} is a fiber connector that holds {{c2::multiple fibers}} in one ferrule, used for 40/100G links.
+{{c1::F-type}} connectors screw onto coax for cable modems/TV; {{c2::BNC}} connectors are bayonet-style coax connectors used on older/legacy gear.
+Fiber polish: {{c1::UPC}} connectors are blue; {{c2::APC}} connectors (angled) are green. || Never mate APC with UPC.
+{{c1::Cat 5e}} supports {{c2::1 Gbps}} up to 100 m.
+{{c1::Cat 6}} supports 1 Gbps at 100 m, and {{c2::10 Gbps up to about 55 m}}.
+{{c1::Cat 6a}} supports {{c2::10 Gbps}} at the full 100 m.
+{{c1::Cat 8}} supports {{c2::25/40 Gbps}} but only up to {{c3::30 m}}, for data center use.
+The maximum length of a copper Ethernet run (twisted pair) is {{c1::100 meters}}.
+{{c1::STP}} (shielded twisted pair) resists EMI better than {{c2::UTP}}.
+{{c1::Plenum}}-rated cable has a fire-resistant jacket that gives off little toxic smoke, and is required in {{c2::air-handling spaces (above drop ceilings)}}.
+T568A and T568B differ by swapping the {{c1::orange and green}} pairs. || Same standard on both ends = straight-through; A on one end + B on the other = crossover.
+A {{c1::crossover}} cable used to be needed to connect like devices (switch-to-switch); modern ports use {{c2::Auto-MDIX}} to handle this automatically.
+
+## 06 Distribution Systems
+The {{c1::MDF}} is the main wiring closet where the building connects to the outside world; an {{c2::IDF}} is a secondary closet serving a floor or area.
+Rack height is measured in {{c1::U}}, where 1U = {{c2::1.75 inches}}.
+Rack equipment airflow should match {{c1::hot aisle / cold aisle}} layout — intake on the cold aisle, exhaust on the hot aisle. || Check port-side intake vs port-side exhaust when buying gear.
+A {{c1::patch panel}} terminates copper runs in the rack; a {{c2::fiber distribution panel}} does the same for fiber.
+A {{c1::UPS}} provides short-term battery power during outages; a {{c2::PDU}} distributes power to equipment in a rack.
+Data centers should keep humidity in a moderate range: too low causes {{c1::static discharge}}, too high causes {{c2::condensation/corrosion}}.
+Server rooms use {{c1::clean-agent (gas)}} fire suppression instead of water to avoid damaging equipment.
+A {{c1::cable tray}} or {{c2::ladder rack}} supports and routes cables overhead in data rooms.
+{{c1::Lockable}} racks and cabinets add physical security to network equipment.
+
+## 07 Wireless Networks
+802.11{{c1::b}} and 802.11{{c2::g}} run only on 2.4 GHz; 802.11{{c3::a}} runs only on 5 GHz.
+802.11{{c1::n}} is Wi-Fi {{c2::4}} and runs on 2.4 and 5 GHz, introducing {{c3::MIMO}}.
+802.11{{c1::ac}} is Wi-Fi {{c2::5}} and runs on {{c3::5 GHz}} only.
+802.11{{c1::ax}} is Wi-Fi {{c2::6}}; Wi-Fi {{c3::6E}} adds the {{c4::6 GHz}} band.
+The non-overlapping channels in 2.4 GHz (US) are {{c1::1, 6, and 11}}.
+{{c1::2.4 GHz}} has better range and wall penetration; {{c2::5 GHz}} has more channels and speed but shorter range.
+Wider channels (e.g., 80/160 MHz) give more {{c1::throughput}} but mean fewer {{c2::non-overlapping channels}}.
+{{c1::Band steering}} pushes dual-band clients onto the less-crowded 5 GHz band.
+The {{c1::SSID}} is the network name; the {{c2::BSSID}} is the MAC address of an individual AP radio; the {{c3::ESSID}} is one SSID shared across multiple APs.
+{{c1::Ad hoc}} wireless connects devices directly without an AP; {{c2::infrastructure}} mode uses an AP.
+802.11{{c1::h}} adds DFS and TPC so 5 GHz Wi-Fi avoids interfering with {{c2::radar}} (a regulatory requirement).
+{{c1::WPA3}} uses {{c2::SAE}} instead of a PSK handshake, which resists offline dictionary attacks.
+{{c1::WPA2}} uses {{c2::AES-CCMP}} encryption.
+A {{c1::captive portal}} forces guest Wi-Fi users to a web page to accept terms or log in before access.
+An {{c1::omnidirectional}} antenna radiates in all directions; a {{c2::directional}} antenna (Yagi, parabolic) focuses the signal one way for long point-to-point links.
+An {{c1::autonomous}} AP is configured on its own; a {{c2::lightweight}} AP is managed by a {{c3::wireless LAN controller (WLC)}}.
+
+## 08 Ethernet Switching
+A {{c1::VLAN}} logically splits one switch into separate broadcast domains.
+IEEE {{c1::802.1Q}} is the standard for VLAN tagging on trunk links.
+An {{c1::access}} port carries one VLAN untagged; a {{c2::trunk}} port carries multiple VLANs tagged.
+The {{c1::native VLAN}} on an 802.1Q trunk carries traffic {{c2::untagged}}. || Default is VLAN 1 — change it for security.
+A {{c1::voice VLAN}} separates VoIP phone traffic from data traffic on the same switch port.
+An {{c1::SVI (Switch Virtual Interface)}} is a virtual Layer 3 interface for a VLAN on a multilayer switch, used for inter-VLAN routing or management.
+{{c1::Link aggregation}} (LACP, IEEE {{c2::802.3ad}}) bundles multiple physical links into one logical link for more bandwidth and redundancy.
+{{c1::Spanning Tree Protocol (STP)}}, IEEE {{c2::802.1D}}, prevents {{c3::Layer 2 switching loops}}.
+In STP, the switch with the lowest {{c1::bridge ID (priority + MAC)}} becomes the {{c2::root bridge}}.
+STP port states: {{c1::blocking}} → {{c2::listening}} → {{c3::learning}} → {{c4::forwarding}} (plus disabled).
+STP port roles include {{c1::root port}} (best path to the root), {{c2::designated port}} (forwarding on a segment), and {{c3::blocked/alternate port}}.
+{{c1::RSTP (802.1w)}} is a faster version of STP that converges in a few seconds.
+The standard Ethernet MTU is {{c1::1500}} bytes; {{c2::jumbo frames}} go up to about {{c3::9000}} bytes. || MTU mismatches cause drops/fragmentation.
+PoE ({{c1::802.3af}}) supplies up to {{c2::15.4 W}} per port.
+PoE+ ({{c1::802.3at}}) supplies up to {{c2::30 W}} per port.
+PoE++ ({{c1::802.3bt}}) supplies up to {{c2::60 W (Type 3)}} or {{c3::100 W (Type 4)}} per port.
+
+## 09 IP Addressing
+The RFC 1918 private ranges are {{c1::10.0.0.0/8}}, {{c2::172.16.0.0/12}}, and {{c3::192.168.0.0/16}}.
+An address in {{c1::169.254.0.0/16}} is an {{c2::APIPA}} address, meaning the host {{c3::couldn't reach a DHCP server}}.
+The IPv4 loopback range is {{c1::127.0.0.0/8}}, most commonly {{c2::127.0.0.1}}.
+Class A addresses start with {{c1::1–126}}, Class B with {{c2::128–191}}, and Class C with {{c3::192–223}}.
+Class D ({{c1::224–239}}) is reserved for {{c2::multicast}}; Class E (240–255) is experimental.
+{{c1::CIDR}} notation writes the subnet mask as a slash count, e.g., /24 = {{c2::255.255.255.0}}.
+{{c1::VLSM}} lets you use different subnet mask lengths within the same network to avoid wasting addresses.
+A /24 has {{c1::254}} usable host addresses.
+A /25 mask is {{c1::255.255.255.128}} with {{c2::126}} usable hosts.
+A /26 mask is {{c1::255.255.255.192}} with {{c2::62}} usable hosts.
+A /27 mask is {{c1::255.255.255.224}} with {{c2::30}} usable hosts.
+A /28 mask is {{c1::255.255.255.240}} with {{c2::14}} usable hosts.
+A /29 mask is {{c1::255.255.255.248}} with {{c2::6}} usable hosts.
+A /30 mask is {{c1::255.255.255.252}} with {{c2::2}} usable hosts, which makes it ideal for {{c3::point-to-point links}}.
+The formula for usable hosts in a subnet is {{c1::2<sup>h</sup> − 2}}, where h is the number of host bits. || The −2 removes the network and broadcast addresses.
+In any subnet, the first address is the {{c1::network ID}} and the last is the {{c2::broadcast address}}.
+The {{c1::default gateway}} is the router interface a host sends traffic to when the destination is on a different network.
+An IPv6 address is {{c1::128}} bits long, written as eight groups of {{c2::hexadecimal}}.
+In IPv6, {{c1::::}} can replace one run of consecutive all-zero groups, and it can be used only {{c2::once}} per address.
+IPv6 link-local addresses start with {{c1::FE80::/10}}.
+IPv6 global unicast addresses start with {{c1::2000::/3}}; unique local addresses (like private) start with {{c2::FC00::/7 (usually FD)}}.
+The IPv6 loopback address is {{c1::::1}}.
+IPv6 multicast addresses start with {{c1::FF00::/8}}.
+{{c1::Dual stack}} runs IPv4 and IPv6 at the same time on the same devices.
+{{c1::Tunneling}} (e.g., 6to4) carries IPv6 packets inside IPv4 across networks that only support IPv4.
+{{c1::NAT64}} lets IPv6-only hosts talk to IPv4-only hosts by translating between the two.
+IPv6 was created mainly to solve {{c1::IPv4 address exhaustion}}.
+IPv6 replaces ARP with {{c1::NDP (Neighbor Discovery Protocol)}}, which uses ICMPv6.
+
+## 10 Routing
+{{c1::Static routing}} is configured manually; {{c2::dynamic routing}} learns routes through routing protocols.
+{{c1::OSPF}} is a link-state interior routing protocol that uses {{c2::cost}} (based on bandwidth) as its metric.
+{{c1::EIGRP}} is a Cisco advanced distance-vector (hybrid) routing protocol that uses bandwidth and delay as its metric.
+{{c1::BGP}} is the path-vector routing protocol that routes between autonomous systems on the {{c2::internet}}.
+{{c1::RIP}} is a distance-vector protocol that uses {{c2::hop count}} and has a max of {{c3::15}} hops.
+When routes tie on prefix length, a router picks the route source with the lowest {{c1::administrative distance}}. || AD = how trustworthy the source is
+Administrative distance: connected = {{c1::0}}, static = {{c2::1}}, eBGP = {{c3::20}}, EIGRP (internal) = {{c4::90}}.
+Administrative distance: OSPF = {{c1::110}}, RIP = {{c2::120}}, iBGP = {{c3::200}}.
+Route selection order: first the {{c1::longest prefix match}}, then the lowest {{c2::administrative distance}}, then the lowest {{c3::metric}}.
+The default route in IPv4 is {{c1::0.0.0.0/0}}. || Gateway of last resort
+{{c1::NAT}} translates private IPs to public IPs; {{c2::PAT (NAT overload)}} lets many hosts share one public IP by using different port numbers.
+A {{c1::FHRP (First Hop Redundancy Protocol)}}, such as HSRP, VRRP, or GLBP, gives hosts a {{c2::virtual IP (VIP)}} default gateway shared by multiple routers.
+{{c1::Subinterfaces}} split one physical router interface into multiple logical interfaces, e.g., for router-on-a-stick inter-VLAN routing.
+
+## 11 Network Services
+DHCP's four-step process is {{c1::Discover, Offer, Request, Acknowledge (DORA)}}.
+A DHCP {{c1::scope}} is the range of addresses the server can hand out.
+A DHCP {{c1::reservation}} always gives a specific device (by MAC) the same IP.
+DHCP {{c1::exclusions}} are addresses inside a scope that the server will not hand out.
+A {{c1::DHCP relay (IP helper)}} forwards DHCP broadcasts across a router to a DHCP server on another subnet.
+DHCP {{c1::options}} push extra settings like default gateway (option 3) and DNS servers (option 6).
+{{c1::SLAAC}} lets IPv6 hosts configure their own addresses using router advertisements, with no DHCP server needed.
+A DNS {{c1::A}} record maps a name to an IPv4 address; an {{c2::AAAA}} record maps a name to an IPv6 address.
+A DNS {{c1::CNAME}} record is an alias pointing one name to another name.
+A DNS {{c1::MX}} record identifies the mail server for a domain.
+A DNS {{c1::PTR}} record maps an IP address back to a name, used in {{c2::reverse lookup}} zones.
+A DNS {{c1::NS}} record lists the authoritative name servers for a zone.
+A DNS {{c1::TXT}} record holds text, often for {{c2::SPF, DKIM, and DMARC}} email verification.
+An {{c1::authoritative}} DNS answer comes from the server that owns the zone; a {{c2::non-authoritative}} answer comes from a cache.
+A {{c1::recursive}} DNS resolver does the full lookup on the client's behalf.
+{{c1::DNSSEC}} uses digital signatures to prove DNS answers are authentic.
+{{c1::DoH}} sends DNS over HTTPS (port 443); {{c2::DoT}} sends DNS over TLS (port {{c3::853}}).
+The {{c1::hosts file}} is checked before DNS for local name resolution.
+{{c1::NTP}} synchronizes clocks across a network, organized in levels called {{c2::stratums}}.
+{{c1::PTP (Precision Time Protocol)}} provides much more precise (sub-microsecond) time sync than NTP.
+{{c1::NTS (Network Time Security)}} adds authentication to NTP.
+
+## 12 Wide Area Networks
+Satellite internet's biggest drawback is high {{c1::latency}}, especially with {{c2::geostationary (GEO)}} satellites. || LEO (e.g., Starlink) cuts latency a lot.
+{{c1::MPLS}} forwards traffic using {{c2::labels}} instead of IP lookups, giving providers fast, traffic-engineered WAN paths.
+{{c1::Metro Ethernet}} delivers Ethernet WAN service across a city.
+{{c1::DSL}} delivers internet over telephone lines; {{c2::ADSL}} has faster download than upload.
+{{c1::Cable}} internet uses coax and the {{c2::DOCSIS}} standard.
+A {{c1::leased line}} is a dedicated point-to-point circuit rented from a carrier, such as a T1 ({{c2::1.544 Mbps}}).
+{{c1::Fiber to the premises (FTTP)}} brings fiber all the way to the building.
+{{c1::5G}} and {{c2::LTE (4G)}} are cellular WAN technologies, often used as backup links.
+The {{c1::demarc (demarcation point)}} is where the carrier's responsibility ends and the customer's begins.
+A {{c1::CSU/DSU}} connects a digital leased line (like a T1) to a router.
+A {{c1::smart jack}} is a carrier device at the demarc that allows remote loopback testing.
+{{c1::Microwave}} WAN links use line-of-sight radio between towers/buildings.
+
+## 13 Cloud and the Datacenter
+{{c1::Spine-and-leaf}} is a data-center topology where every leaf switch connects to every spine switch, so any two servers are the same number of hops apart.
+{{c1::North-south}} traffic moves in and out of the data center; {{c2::east-west}} traffic moves between servers inside the data center.
+{{c1::IaaS}} gives you raw compute/storage/network; {{c2::PaaS}} gives you a platform to deploy code; {{c3::SaaS}} gives you a finished application. || Customer manages the most in IaaS, the least in SaaS.
+The cloud deployment models are {{c1::public}}, {{c2::private}}, and {{c3::hybrid}}.
+A {{c1::VPC (Virtual Private Cloud)}} is your own isolated network inside a public cloud provider.
+{{c1::NFV (Network Functions Virtualization)}} runs network functions like firewalls and routers as software on standard servers.
+A cloud {{c1::NSG (Network Security Group)}} filters traffic for instances/interfaces, while an {{c2::NACL (Network ACL)}} filters traffic at the subnet level. || NSGs are stateful; NACLs are usually stateless.
+An {{c1::internet gateway}} gives a VPC two-way internet access; a {{c2::NAT gateway}} lets private instances reach out to the internet without being reachable from it.
+{{c1::Direct Connect}} is a dedicated private link from your site to a cloud provider, as opposed to a VPN over the internet.
+{{c1::Scalability}} is the ability to grow to meet demand; {{c2::elasticity}} is automatically scaling up and down as demand changes.
+{{c1::Multitenancy}} means multiple customers share the same underlying cloud infrastructure while staying logically isolated.
+{{c1::VXLAN}} extends Layer 2 networks over Layer 3 by encapsulating Ethernet frames in {{c2::UDP}}, with up to about {{c3::16 million}} segments. || Used for Data Center Interconnect (DCI).
+
+## 14 Network Security Fundamentals
+{{c1::Zero Trust Architecture (ZTA)}} means “never trust, always verify,” using policy-based authentication and least privilege for every request.
+{{c1::SASE}} combines SD-WAN with cloud security services; {{c2::SSE}} is the security-only part (SWG, CASB, ZTNA).
+The CIA triad is {{c1::Confidentiality}}, {{c2::Integrity}}, and {{c3::Availability}}.
+A {{c1::vulnerability}} is a weakness; a {{c2::threat}} is something that could exploit it; an {{c3::exploit}} is the actual method/code used; {{c4::risk}} is the likelihood × impact.
+A {{c1::honeypot}} is a decoy system meant to attract attackers; a {{c2::honeynet}} is a whole decoy network.
+{{c1::PCI DSS}} is the compliance standard for organizations handling {{c2::credit card}} data.
+{{c1::GDPR}} is the EU regulation protecting personal data of people in the EU.
+{{c1::Data locality}} rules require certain data to be stored within specific geographic borders.
+
+## 15 Network Attacks
+A {{c1::DDoS}} attack uses many systems (often a botnet) to overwhelm a target.
+{{c1::VLAN hopping}} lets an attacker reach other VLANs through {{c2::switch spoofing}} or {{c3::double tagging}}. || Defense: disable DTP/auto-trunking and don't use the native VLAN for users.
+{{c1::MAC flooding}} fills a switch's CAM table so it {{c2::floods frames out all ports like a hub}}. || Defense: port security
+{{c1::ARP poisoning/spoofing}} sends fake ARP replies to associate the attacker's MAC with another host's IP, enabling an on-path attack. || Defense: Dynamic ARP Inspection (DAI)
+{{c1::DNS poisoning}} inserts false records into a DNS cache to redirect users to malicious sites.
+A {{c1::rogue DHCP server}} hands out bad gateway/DNS settings. || Defense: DHCP snooping
+An {{c1::evil twin}} is a rogue AP that copies a legitimate {{c2::SSID}} to trick users into connecting.
+An {{c1::on-path}} (formerly man-in-the-middle) attack secretly intercepts and possibly alters traffic between two parties.
+{{c1::Tailgating}} is following an authorized person through a secure door without badging in.
+{{c1::Shoulder surfing}} is watching someone enter passwords or sensitive info.
+{{c1::Dumpster diving}} is searching trash for sensitive information.
+{{c1::Phishing}} uses fraudulent emails; {{c2::vishing}} uses phone calls; {{c3::smishing}} uses SMS.
+
+## 16 Logical Security
+WPA2/3-{{c1::Personal}} uses a pre-shared key; WPA2/3-{{c2::Enterprise}} uses 802.1X with a {{c3::RADIUS}} server.
+A {{c1::site-to-site}} VPN connects two networks; a {{c2::client-to-site}} VPN connects one user to a network.
+In a {{c1::split tunnel}} VPN, only corporate traffic goes through the tunnel; in a {{c2::full tunnel}}, all traffic does.
+A {{c1::clientless}} VPN runs in a web browser over TLS with no installed software.
+A {{c1::jump box (jump host)}} is a hardened system admins connect through to reach devices in a secure zone.
+{{c1::In-band}} management uses the production network; {{c2::out-of-band}} management uses a separate path (like a console server or cellular modem).
+A {{c1::console}} connection gives direct serial access to a device, often used for initial config or recovery.
+Data {{c1::in transit}} is protected by TLS/IPsec; data {{c2::at rest}} is protected by disk/database encryption.
+{{c1::PKI}} uses certificate authorities to issue and verify digital certificates; a {{c2::self-signed}} certificate isn't trusted by default.
+{{c1::MFA}} requires two or more factors from different categories: something you {{c2::know}}, {{c3::have}}, or {{c4::are}}.
+{{c1::SSO}} lets a user log in once and access many systems.
+{{c1::RADIUS}} combines authentication and authorization and only encrypts the {{c2::password}}; it uses UDP 1812/1813.
+{{c1::TACACS+}} is a Cisco AAA protocol that encrypts the {{c2::entire payload}}, separates authentication/authorization/accounting, and uses TCP {{c3::49}}.
+{{c1::SAML}} is an XML-based standard for exchanging authentication data between an identity provider and a service provider (web SSO).
+{{c1::Least privilege}} means giving users only the access needed for their job.
+{{c1::RBAC}} grants permissions based on a user's job role.
+{{c1::Geofencing}} allows or blocks access based on a device's physical location.
+AAA stands for {{c1::Authentication}}, {{c2::Authorization}}, and {{c3::Accounting}}.
+{{c1::802.1X}} is port-based network access control that uses a {{c2::supplicant}}, {{c3::authenticator}}, and {{c4::authentication server}}.
+
+## 17 Network Segmentation
+{{c1::SCADA/ICS/OT}} systems control physical industrial processes and should be heavily segmented from the IT network.
+IoT, guest, and BYOD devices should be placed on {{c1::separate segments/VLANs}} to limit what they can reach.
+Device hardening includes disabling {{c1::unused ports and services}} and changing {{c2::default passwords}}.
+{{c1::Port security}} limits which/how many MAC addresses can use a switch port.
+{{c1::MAC filtering}} allows or denies devices by MAC address but is easily bypassed through {{c2::MAC spoofing}}.
+{{c1::NAC}} checks a device's identity and health/posture before granting network access.
+ACLs are processed {{c1::top-down}}, first match wins, and end with an {{c2::implicit deny}}.
+A {{c1::screened subnet}} (formerly DMZ) hosts public-facing servers between the internet and the internal network.
+{{c1::URL filtering}} blocks sites by address; {{c2::content filtering}} blocks by the type of content.
+A {{c1::stateful}} firewall tracks connections and allows return traffic automatically; a {{c2::stateless}} firewall checks each packet on its own.
+{{c1::DHCP snooping}} blocks DHCP offers from untrusted switch ports.
+
+## 18 Network Monitoring
+SNMP {{c1::traps}} are unsolicited alerts sent from a device to the manager.
+The SNMP {{c1::MIB}} (Management Information Base) is the database of objects (OIDs) that can be monitored.
+SNMP {{c1::v2c}} uses plaintext community strings; SNMP {{c2::v3}} adds authentication and encryption.
+{{c1::Flow data}} (NetFlow, sFlow, IPFIX) records who talked to whom, how much, and when — without full packet contents.
+{{c1::Port mirroring (SPAN)}} copies traffic from one switch port to another so it can be captured or analyzed.
+A {{c1::SIEM}} collects and correlates logs from many sources to detect security events.
+A {{c1::baseline}} is a record of normal network performance, used to spot anomalies.
+Syslog severity levels run from {{c1::0 (Emergency)}} to {{c2::7 (Debug)}}. || 0 Emerg, 1 Alert, 2 Crit, 3 Err, 4 Warn, 5 Notice, 6 Info, 7 Debug
+A {{c1::syslog collector}} is a central server that gathers log messages from network devices.
+
+## 19 Orchestration and Automation
+{{c1::SDN (Software-Defined Networking)}} separates the {{c2::control plane}} from the {{c3::data plane}} and manages the network from a central controller.
+{{c1::SD-WAN}} is application-aware, transport-agnostic, and uses central policy management to steer WAN traffic over links like broadband, LTE, and MPLS.
+{{c1::Zero-touch provisioning}} lets new devices configure themselves automatically when plugged in.
+{{c1::Infrastructure as Code (IaC)}} manages network/infra configuration through code files and automation instead of manual changes.
+{{c1::Configuration drift}} happens when devices slowly stop matching their intended baseline config.
+{{c1::Source control}} (like Git) gives IaC version control, a central repository, branching, and conflict identification.
+A {{c1::playbook}} is a scripted set of automated steps (e.g., in Ansible) for a repeatable task.
+
+## 20 Documentation and Processes
+A {{c1::physical}} network diagram shows where devices and cables actually are; a {{c2::logical}} diagram shows how data flows (IPs, VLANs, subnets).
+A {{c1::rack diagram}} shows what equipment sits in each U of a rack.
+{{c1::IPAM}} (IP Address Management) tracks IP address assignments, subnets, and DHCP/DNS usage.
+An {{c1::SLA (Service Level Agreement)}} defines the uptime and performance a provider promises.
+A wireless {{c1::site survey}} produces a {{c2::heat map}} of signal coverage.
+An {{c1::asset inventory}} lists hardware, software, licensing, and warranty info.
+{{c1::End of Life (EOL)}} means the vendor stops selling a product; {{c2::End of Support (EOS)}} means it stops getting patches and support.
+{{c1::Change management}} requires a formal request, approval, and documentation before making changes to production.
+A {{c1::baseline (golden) configuration}} is the approved standard config that devices are compared against.
+Before decommissioning equipment, you must securely {{c1::sanitize/wipe}} it and update the inventory.
+
+## 21 Disaster Recovery
+{{c1::RPO (Recovery Point Objective)}} is the maximum acceptable {{c2::data loss}} measured in time.
+{{c1::RTO (Recovery Time Objective)}} is the maximum acceptable {{c2::downtime}} before service is restored.
+{{c1::MTTR}} is the mean time to repair; {{c2::MTBF}} is the mean time between failures.
+A {{c1::hot}} site is fully running and ready immediately; a {{c2::warm}} site has some equipment and needs some setup; a {{c3::cold}} site is just space and power.
+In {{c1::active-active}} high availability, all nodes handle traffic; in {{c2::active-passive}}, a standby node waits to take over.
+A {{c1::tabletop exercise}} is a discussion-based walkthrough of a DR plan; a {{c2::validation test}} actually exercises the failover.
+
+## 22 Troubleshooting Methodology
+Troubleshooting step 1: {{c1::Identify the problem}} (gather info, question users, identify symptoms, determine what changed, duplicate the problem, approach multiple problems individually).
+Troubleshooting step 2: {{c1::Establish a theory of probable cause}} (question the obvious; consider top-to-bottom/bottom-to-top OSI, divide and conquer).
+Troubleshooting step 3: {{c1::Test the theory to determine the cause}} — if not confirmed, establish a new theory or {{c2::escalate}}.
+Troubleshooting step 4: {{c1::Establish a plan of action to resolve the problem and identify potential effects}}.
+Troubleshooting step 5: {{c1::Implement the solution or escalate as necessary}}.
+Troubleshooting step 6: {{c1::Verify full system functionality}} and, if applicable, implement preventive measures.
+Troubleshooting step 7: {{c1::Document findings, actions, outcomes, and lessons learned}}.
+
+## 23 Troubleshooting Tools
+{{c1::ping}} tests reachability using ICMP echo request/reply.
+{{c1::traceroute}} (Linux) / {{c2::tracert}} (Windows) shows each hop along the path to a destination.
+{{c1::nslookup}} and {{c2::dig}} query DNS servers to troubleshoot name resolution.
+{{c1::netstat}} shows active connections and listening ports.
+{{c1::ipconfig}} (Windows) and {{c2::ip / ifconfig}} (Linux) show a host's IP configuration.
+{{c1::ipconfig /release}} and {{c2::ipconfig /renew}} drop and request a new DHCP lease on Windows.
+{{c1::arp -a}} shows the local IP-to-MAC address cache.
+{{c1::tcpdump}} is a command-line packet capture tool; {{c2::Wireshark}} is a GUI protocol analyzer.
+{{c1::Nmap}} scans a network for hosts, open ports, and services.
+{{c1::LLDP}} (vendor-neutral) and {{c2::CDP}} (Cisco) let devices discover their directly connected neighbors.
+A {{c1::toner and probe}} is used to trace and locate a specific cable.
+A {{c1::TDR}} measures copper cable length and finds the {{c2::location of breaks}}; an {{c3::OTDR}} does the same for fiber.
+A {{c1::cable tester}} checks wiring for continuity, opens, shorts, and miswires.
+A {{c1::visual fault locator}} shines a bright red laser into fiber to find breaks or bad bends.
+A {{c1::Wi-Fi analyzer}} shows nearby SSIDs, channels, and signal strengths.
+A {{c1::network tap}} is a hardware device that copies traffic passing through a link for monitoring.
+Cisco {{c1::show mac address-table}} lists which MAC addresses were learned on which ports.
+Cisco {{c1::show ip route}} displays the routing table.
+Cisco {{c1::show interfaces}} displays interface status, errors, and counters.
+Cisco {{c1::show vlan}} lists VLANs and their assigned ports.
+Cisco {{c1::show running-config}} shows the current active config; {{c2::show startup-config}} shows the saved config.
+Cisco {{c1::show power inline}} shows PoE power usage per port.
+Cisco {{c1::show arp}} shows the router's IP-to-MAC table.
+
+## 24 Troubleshooting Physical Networks
+A duplex mismatch (one side full, one side half) causes {{c1::late collisions and slow performance}}.
+{{c1::Attenuation}} is signal loss over distance.
+{{c1::Crosstalk}} is signal bleeding from one wire pair into another; {{c2::NEXT}} is measured at the near end.
+{{c1::EMI}} from motors, fluorescent lights, or power lines can corrupt signals on unshielded copper.
+TX/RX {{c1::transposed}} (reversed) on a fiber link means the link {{c2::won't come up}}.
+{{c1::CRC errors}} usually point to a physical layer problem such as bad cabling, interference, or a duplex mismatch.
+{{c1::Runts}} are frames smaller than {{c2::64}} bytes; {{c3::giants}} are frames larger than {{c4::1518}} bytes (without jumbo frames).
+An interface in {{c1::err-disabled}} state was shut down automatically by the switch, often because of a {{c2::port security violation}}.
+An interface that is {{c1::administratively down}} was manually shut down with the {{c2::shutdown}} command.
+Using {{c1::multimode}} fiber with a {{c2::single-mode}} transceiver (or vice versa) causes a transceiver mismatch and a link failure or errors.
+If a PoE device keeps rebooting or won't power on, the switch's {{c1::PoE power budget}} may be exceeded or the {{c2::PoE standard}} may not match.
+
+## 25 Troubleshooting Wireless Issues
+Overlapping Wi-Fi channels cause {{c1::co-channel or adjacent-channel interference}}.
+{{c1::RSSI}} measures received wireless signal strength in dBm, where {{c2::closer to 0}} is stronger (e.g., −50 dBm beats −80 dBm).
+{{c1::SNR}} (signal-to-noise ratio) compares the signal to background noise; higher is {{c2::better}}.
+Roaming problems happen when clients stay stuck on a distant AP; this is called a {{c1::sticky client}}.
+Wireless {{c1::interference}} can come from microwaves, cordless phones, Bluetooth, and neighboring networks.
+{{c1::Insufficient coverage}} (dead zones) is fixed by adding or relocating APs based on a site survey.
+Walls, metal, and water cause signal {{c1::absorption}}, {{c2::reflection}}, or {{c3::attenuation}}.
+Client {{c1::disassociation}} can be caused by weak signal, deauthentication attacks, or AP misconfiguration.
+{{c1::Roaming misconfiguration}} (different SSIDs, security, or VLANs across APs) causes drops when clients move between APs.
+An {{c1::EIRP}} that is too high can cause interference; too low causes coverage gaps.
+If clients connect but get no IP, check the wireless {{c1::VLAN}} mapping and {{c2::DHCP}}.
+A wrong {{c1::passphrase}} or mismatched {{c2::encryption type}} prevents clients from authenticating to Wi-Fi.
+
+## 26 Troubleshooting Network Services
+A host that can reach local devices but not the internet likely has an incorrect {{c1::default gateway}}.
+An incorrect {{c1::subnet mask}} can make a host think remote hosts are local (or the reverse).
+A {{c1::duplicate IP address}} causes intermittent connectivity for both devices.
+When a DHCP scope runs out of addresses ({{c1::address pool exhaustion}}), new clients fall back to {{c2::APIPA}}.
+A device placed on the wrong {{c1::VLAN}} gets an IP in the wrong subnet or no connectivity to its resources.
+A switching {{c1::loop}} causes a {{c2::broadcast storm}} and MAC table instability. || Caused when STP is disabled or misconfigured.
+
+## 27 Troubleshooting Performance Issues
+{{c1::Latency}} is delay; {{c2::jitter}} is variation in delay; {{c3::packet loss}} is packets that never arrive. || VoIP is very sensitive to jitter.
+{{c1::Bandwidth}} is the max theoretical capacity of a link; {{c2::throughput}} is the actual amount of data moved.
+A {{c1::bottleneck}} is the slowest point in a path that limits overall throughput.
+{{c1::Congestion}} happens when more traffic is offered than a link can carry, causing delay and drops.
+{{c1::QoS}} prioritizes sensitive traffic like voice and video during congestion.
+High {{c1::jitter}} makes VoIP calls choppy; a {{c2::jitter buffer}} helps smooth it out.
